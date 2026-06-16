@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zaid Qureshi - Professional Resume</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#f5f7ff',
+                            100: '#ebf0ff',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            800: '#1e40af',
+                            900: '#1e3a8a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Custom styles to ensure a clean, crisp print output */
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+            body {
+                background-color: white !important;
+                color: black !important;
+            }
+            .print-card {
+                box-shadow: none !important;
+                border: none !important;
+                background: transparent !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+            .print-grid {
+                display: block !important;
+            }
+            .print-sidebar {
+                border-bottom: 2px solid #e2e8f0;
+                margin-bottom: 1.5rem;
+                padding-bottom: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-100 min-h-screen transition-colors duration-300">
+
+    <!-- Top Action Bar (Hidden during printing) -->
+    <div class="no-print sticky top-0 z-50 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 py-4 px-6 mb-8">
+        <div class="max-w-5xl mx-auto flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <span class="h-3 w-3 rounded-full bg-green-500 animate-pulse"></span>
+                <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Ready for BDM/BDA Roles</span>
+            </div>
+            <div class="flex items-center space-x-3">
+                <!-- Theme Toggle Button -->
+                <button id="themeToggle" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition" aria-label="Toggle Theme">
+                    <!-- Sun Icon (Visible in Dark Mode) -->
+                    <svg id="sunIcon" class="hidden h-5 w-5 text-amber-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m2.828 9.9a5 5 0 111.59 0z"/>
+                    </svg>
+                    <!-- Moon Icon (Visible in Light Mode) -->
+                    <svg id="moonIcon" class="h-5 w-5 text-indigo-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+                    </svg>
+                </button>
+                <!-- PDF / Print Button -->
+                <button onclick="window.print()" class="flex items-center space-x-2 px-4 py-2 rounded-lg bg-primary-600 hover:bg-primary-700 text-white font-medium text-sm transition shadow-md shadow-primary-600/20">
+                    <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
+                    </svg>
+                    <span>Print or Save PDF</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification (Hidden during printing) -->
+    <div id="toast" class="no-print fixed bottom-5 right-5 transform translate-y-20 opacity-0 transition-all duration-300 bg-emerald-600 text-white px-4 py-3 rounded-lg shadow-lg flex items-center space-x-2 z-50">
+        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+        </svg>
+        <span id="toastMessage">Copied to clipboard!</span>
+    </div>
+
+    <!-- Main Container -->
+    <main class="max-w-5xl mx-auto px-4 md:px-8 pb-16">
+        <div class="print-card bg-white dark:bg-slate-800 rounded-2xl shadow-xl shadow-slate-200/50 dark:shadow-none overflow-hidden border border-slate-100 dark:border-slate-800 transition-colors duration-300">
+            
+            <!-- Top Header Section (Modern Blue Gradient Accent) -->
+            <div class="relative bg-gradient-to-r from-primary-900 via-primary-800 to-slate-900 text-white py-12 px-8 md:px-12">
+                <!-- Decorative Abstract Background Grid -->
+                <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+                
+                <div class="relative flex flex-col md:flex-row md:justify-between md:items-end gap-6">
+                    <div>
+                        <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight">Zaid Qureshi</h1>
+                        <p class="text-lg md:text-xl text-primary-200 font-medium mt-2">Aspiring Business Development Associate</p>
+                    </div>
+                    
+                    <!-- Contact Details Box -->
+                    <div class="flex flex-col space-y-2 text-sm text-primary-100">
+                        <div class="flex items-center space-x-2">
+                            <svg class="h-4 w-4 text-primary-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                            </svg>
+                            <span>Dewas, Madhya Pradesh, India</span>
+                        </div>
+                        <button onclick="copyToClipboard('+917697863994', 'Phone number copied!')" class="flex items-center space-x-2 hover:text-white transition group text-left">
+                            <svg class="h-4 w-4 text-primary-300 group-hover:scale-110 transition" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.725l.548 2.2a1 1 0 01-.321.988l-1.305.98a10.582 10.582 0 004.872 4.872l.98-1.305a1 1 0 01.988-.321l2.2.548a1 1 0 01.725.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                            </svg>
+                            <span class="font-mono">+91 76978 63994</span>
+                            <span class="no-print text-xs text-primary-400 opacity-0 group-hover:opacity-100 transition">(Copy)</span>
+                        </button>
+                        <button onclick="copyToClipboard('zaidqureshi09951@gmail.com', 'Email copied!')" class="flex items-center space-x-2 hover:text-white transition group text-left">
+                            <svg class="h-4 w-4 text-primary-300 group-hover:scale-110 transition" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                            </svg>
+                            <span>zaidqureshi09951@gmail.com</span>
+                            <span class="no-print text-xs text-primary-400 opacity-0 group-hover:opacity-100 transition">(Copy)</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Content Grid -->
+            <div class="print-grid grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x divide-slate-200 dark:divide-slate-700">
+                
+                <!-- Left Sidebar / Column -->
+                <div class="print-sidebar lg:col-span-1 p-8 space-y-8 bg-slate-50/50 dark:bg-slate-800/30">
+                    
+                    <!-- Core Skills -->
+                    <div>
+                        <h2 class="text-xs font-bold uppercase tracking-widest text-primary-600 dark:text-primary-400 mb-4 border-b pb-1 border-slate-200 dark:border-slate-700">Core Competencies</h2>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 text-xs font-medium bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-full shadow-sm">Lead Generation</span>
+                            <span class="px-3 py-1 text-xs font-medium bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-full shadow-sm">Client Relations</span>
+                            <span class="px-3 py-1 text-xs font-medium bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-full shadow-sm">Pitching & Persuasion</span>
+                            <span class="px-3 py-1 text-xs font-medium bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-full shadow-sm">Target-Driven Mindset</span>
+                            <span class="px-3 py-1 text-xs font-medium bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-full shadow-sm">Negotiation</span>
+                        </div>
+                    </div>
+
+                    <!-- Soft Skills -->
+                    <div>
+                        <h2 class="text-xs font-bold uppercase tracking-widest text-primary-600 dark:text-primary-400 mb-4 border-b pb-1 border-slate-200 dark:border-slate-700">Communication Strengths</h2>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 text-xs font-medium bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-full shadow-sm">Verbal & Written English</span>
+                            <span class="px-3 py-1 text-xs font-medium bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-full shadow-sm">Active Listening</span>
+                            <span class="px-3 py-1 text-xs font-medium bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-full shadow-sm">Relationship Building</span>
+                            <span class="px-3 py-1 text-xs font-medium bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-full shadow-sm">Public Speaking</span>
+                        </div>
+                    </div>
+
+                    <!-- Tools & Technology -->
+                    <div>
+                        <h2 class="text-xs font-bold uppercase tracking-widest text-primary-600 dark:text-primary-400 mb-4 border-b pb-1 border-slate-200 dark:border-slate-700">Tools & Technology</h2>
+                        <div class="space-y-2 text-sm">
+                            <div class="flex justify-between py-1 border-b border-slate-100 dark:border-slate-800">
+                                <span class="font-medium text-slate-600 dark:text-slate-300">Office Suite</span>
+                                <span class="text-slate-400">MS Word, Excel, PPT</span>
+                            </div>
+                            <div class="flex justify-between py-1 border-b border-slate-100 dark:border-slate-800">
+                                <span class="font-medium text-slate-600 dark:text-slate-300">CRM Mastery</span>
+                                <span class="text-slate-400">Salesforce / HubSpot</span>
+                            </div>
+                            <div class="flex justify-between py-1">
+                                <span class="font-medium text-slate-600 dark:text-slate-300">Tech Foundation</span>
+                                <span class="text-slate-400">Software Architecture</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Education -->
+                    <div>
+                        <h2 class="text-xs font-bold uppercase tracking-widest text-primary-600 dark:text-primary-400 mb-4 border-b pb-1 border-slate-200 dark:border-slate-700">Education</h2>
+                        <div class="space-y-4">
+                            <div>
+                                <h3 class="text-sm font-bold text-slate-800 dark:text-white">BCA in Software Engineering</h3>
+                                <p class="text-xs text-primary-600 dark:text-primary-400 font-medium">Acropolis Institute of Technology and Research</p>
+                                <p class="text-xs text-slate-400 mt-1">2023 – Present (Expected 2027)</p>
+                            </div>
+                            <div>
+                                <h3 class="text-sm font-bold text-slate-800 dark:text-white">Higher Secondary Certificate</h3>
+                                <p class="text-xs text-slate-500">Legend Convent Higher Secondary School</p>
+                                <p class="text-xs text-slate-400">MP Board | Graduated 2023</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Main Column -->
+                <div class="lg:col-span-2 p-8 md:p-10 space-y-10">
+                    
+                    <!-- Summary -->
+                    <section class="space-y-3">
+                        <h2 class="text-lg font-bold text-slate-950 dark:text-white flex items-center space-x-2">
+                            <span class="h-5 w-1 bg-primary-600 rounded"></span>
+                            <span>Professional Profile</span>
+                        </h2>
+                        <p class="text-slate-600 dark:text-slate-300 leading-relaxed text-sm md:text-base">
+                            Highly energetic, competitive, and technically grounded student eager to apply technical acumen and robust interpersonal skills to a high-impact <strong>Business Development Associate</strong> role. Deeply passionate about lead generation, consultative sales pathways, and target completion. Proven track record in presenting technical solutions to non-technical audiences, building client trust, and managing complex timelines. Ready to bring structured execution and tech sales drive to a world-class team.
+                        </p>
+                    </section>
+
+                    <!-- Projects & Leadership -->
+                    <section class="space-y-4">
+                        <h2 class="text-lg font-bold text-slate-950 dark:text-white flex items-center space-x-2">
+                            <span class="h-5 w-1 bg-primary-600 rounded"></span>
+                            <span>Leadership & Academic Projects</span>
+                        </h2>
+                        
+                        <div class="space-y-6">
+                            <!-- Project 1 -->
+                            <div class="relative pl-4 border-l-2 border-slate-200 dark:border-slate-700">
+                                <div class="absolute -left-[6px] top-1.5 h-2.5 w-2.5 rounded-full bg-primary-600"></div>
+                                <div class="flex justify-between items-start flex-wrap gap-2">
+                                    <h3 class="text-base font-bold text-slate-800 dark:text-white">Academic Project Lead & Primary Presenter</h3>
+                                    <span class="text-xs font-semibold px-2 py-1 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 rounded">Acropolis Institute</span>
+                                </div>
+                                <p class="text-xs text-slate-400 mt-0.5">2023 – Present</p>
+                                <ul class="list-disc pl-5 mt-2 space-y-1.5 text-sm text-slate-600 dark:text-slate-300">
+                                    <li>Formulated project milestones and strict target schedules, directing collaborative groups toward flawless technical completion.</li>
+                                    <li>Acted as the lead representative presenting Software Engineering architectures to evaluators and cross-departmental panels.</li>
+                                    <li>Identified student-user pain points and customized system feature designs to optimize final delivery parameters.</li>
+                                    <li>Maintained consistent project performance standards and mediated structural challenges through active problem-solving.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Why Sales / Passion Statement -->
+                    <section class="space-y-4">
+                        <h2 class="text-lg font-bold text-slate-950 dark:text-white flex items-center space-x-2">
+                            <span class="h-5 w-1 bg-primary-600 rounded"></span>
+                            <span>Why I Am Driven by Business Development</span>
+                        </h2>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <!-- Point 1 -->
+                            <div class="p-4 bg-slate-50 dark:bg-slate-800/40 border border-slate-150 dark:border-slate-700/60 rounded-xl space-y-2">
+                                <div class="text-primary-600 dark:text-primary-400">
+                                    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                                    </svg>
+                                </div>
+                                <h3 class="text-sm font-bold text-slate-800 dark:text-white">Target-Driven</h3>
+                                <p class="text-xs text-slate-500 leading-relaxed">I thrive on competitive performance. The thrill of tracking progress, pursuing opportunities, and exceeding established targets motivates me to perform at my absolute best.</p>
+                            </div>
+                            <!-- Point 2 -->
+                            <div class="p-4 bg-slate-50 dark:bg-slate-800/40 border border-slate-150 dark:border-slate-700/60 rounded-xl space-y-2">
+                                <div class="text-primary-600 dark:text-primary-400">
+                                    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+                                    </svg>
+                                </div>
+                                <h3 class="text-sm font-bold text-slate-800 dark:text-white">People-Centric</h3>
+                                <p class="text-xs text-slate-500 leading-relaxed">Connecting with key decision-makers, listening actively to their requirements, and crafting mutual solutions is natural and exciting to me.</p>
+                            </div>
+                            <!-- Point 3 -->
+                            <div class="p-4 bg-slate-50 dark:bg-slate-800/40 border border-slate-150 dark:border-slate-700/60 rounded-xl space-y-2">
+                                <div class="text-primary-600 dark:text-primary-400">
+                                    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                                    </svg>
+                                </div>
+                                <h3 class="text-sm font-bold text-slate-800 dark:text-white">Tech-Minded</h3>
+                                <p class="text-xs text-slate-500 leading-relaxed">My foundation in Software Engineering equips me to effortlessly digest complex tech parameters and articulate value directly to prospect clients.</p>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Simple, robust Script for Theme Toggle, Clipboard copy and Toast notification -->
+    <script>
+        // Theme switching logic
+        const themeToggle = document.getElementById('themeToggle');
+        const sunIcon = document.getElementById('sunIcon');
+        const moonIcon = document.getElementById('moonIcon');
+
+        // Check user preferences
+        if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            document.documentElement.classList.add('dark');
+            sunIcon.classList.remove('hidden');
+            moonIcon.classList.add('hidden');
+        }
+
+        themeToggle.addEventListener('click', () => {
+            if (document.documentElement.classList.contains('dark')) {
+                document.documentElement.classList.remove('dark');
+                sunIcon.classList.add('hidden');
+                moonIcon.classList.remove('hidden');
+            } else {
+                document.documentElement.classList.add('dark');
+                sunIcon.classList.remove('hidden');
+                moonIcon.classList.add('hidden');
+            }
+        });
+
+        // Copy Clipboard Helper (using execCommand due to potential environment constraints)
+        function copyToClipboard(text, message) {
+            const tempInput = document.createElement('input');
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            showToast(message);
+        }
+
+        // Show Toast Notification
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toastMessage');
+            toastMsg.textContent = message;
+            
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
